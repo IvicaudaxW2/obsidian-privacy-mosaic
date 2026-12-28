@@ -1,20 +1,26 @@
-// Regex to match ++content++ syntax (non-greedy, supports multiline inline)
-export const MOSAIC_REGEX = /\+\+([\s\S]+?)\+\+/g;
+/** Resolve delimiter pairs per paragraph, including old soft-line selections. */
+export function* maskSpans(text: string) {
+	for (const paragraph of text.matchAll(/[^\n]+(?:\n(?![ \t]*\n)[^\n]+)*/g)) {
+		const value = paragraph[0];
+		const tokens = Array.from(value.matchAll(/\+\+/g), m => m.index);
+		// Prefer a complete pair over an unrelated postfix operator such as C++.
+		if (tokens.length % 2 !== 0) {
+			const stray = tokens.findIndex((i, n) => n % 2 === 0 && i > 0 &&
+				/\w/.test(value[i - 1]) && /\s/.test(value[i + 2] ?? " "));
+			if (stray >= 0) tokens.splice(stray, 1);
+		}
+		for (let i = 0; i + 1 < tokens.length; i += 2) {
+			const start = paragraph.index + tokens[i];
+			const end = paragraph.index + tokens[i + 1] + 2;
+			if (end > start + 4) yield { start, end };
+		}
+	}
+}
 
-// Regex to detect image markdown syntax inside ++...++
-// Matches: ![alt](url), ![[internal-file]], ![[internal-file|alias]]
-export const IMAGE_SYNTAX_REGEX = /^!\[.*?\]\(.*?\)$|^!\[\[.*?\]\]$/;
-
-// CSS class names
 export const MOSAIC_BLUR_CLASS = "mosaic-blur";
-export const MOSAIC_DELIMITER_CLASS = "mosaic-delimiter";
 export const MOSAIC_REVEALED_CLASS = "mosaic-revealed";
 export const MOSAIC_ALL_REVEALED_CLASS = "mosaic-all-revealed";
 export const MOSAIC_HOVER_MODE_CLASS = "mosaic-hover-mode";
-export const MOSAIC_IMAGE_WRAPPER_CLASS = "mosaic-blur-image";
-
-// HTML tags to scan in reading mode post-processor
-export const ALLOWED_TAGS = "p, li, h1, h2, h3, h4, h5, h6, blockquote, em, strong, b, i, a, th, td, span, div";
 
 // Settings interface
 export interface MosaicSpoilerSettings {

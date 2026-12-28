@@ -1,4 +1,4 @@
-# privacy-mosaic
+# Privacy Mosaic
 
 [简体中文说明](./README.zh-CN.md)
 
@@ -6,7 +6,9 @@ Privacy mosaic is an [Obsidian](https://obsidian.md) plugin for hiding sensitive
 
 **Questions or feedback?** Email [ivicaudax.works@gmail.com](mailto:ivicaudax.works@gmail.com?subject=Privacy%20Mosaic).
 
-![Demo 演示](assets/demo.gif)
+**Before sharing your screen**  Blur only changes what you see. Notes and attachments retain the original content. Editing inside a mask, disabling the plugin or sharing the file can expose it. Check Reading view first and keep the pointer off masked content.
+
+![Demo](assets/demo.gif)
 
 ## Features
 
@@ -26,7 +28,7 @@ This is normal text and ++this is masked text++.
 
 Here is a masked image: ++![[photo.png]]++
 
-Here is a masked external image: ++![[photo.png]](https://photo.png)++
+Here is a masked external image: ++![photo](https://example.com/photo.png)++
 
 Multiple items: ++secret A++ and ++secret B++
 ```
@@ -40,6 +42,8 @@ Multiple items: ++secret A++ and ++secret B++
 
 You can assign hotkeys in `Settings -> Hotkeys` by searching for `Privacy Mosaic`.
 
+For multiple lines the command wraps each nonblank line separately. To remove a mask, select the entire span including both `++` markers. Select overlapping or mixed spans separately. Reveal all affects only the active note pane and resets when you switch notes.
+
 ### Settings
 
 | Setting | Default | Description |
@@ -48,6 +52,10 @@ You can assign hotkeys in `Settings -> Hotkeys` by searching for `Privacy Mosaic
 | Reveal mode | Hover | Reveal on hover or by double-click |
 | Blur strength | 8px | Blur intensity from `1` to `20` |
 | Transition duration | 200ms | Animation duration from `0` to `500` ms |
+
+## Support
+
+Privacy Mosaic is free. If you find it useful, you can [support the developer on Afdian](https://afdian.com/a/IvicaudaxW10).
 
 ## License
 
