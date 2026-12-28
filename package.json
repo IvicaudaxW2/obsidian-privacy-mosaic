@@ -1,6 +1,6 @@
 {
   "name": "obsidian-privacy-mosaic",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Blur selected text and images in reading view and Live Preview. Hover or double-click to reveal them.",
   "type": "module",
   "main": "main.js",

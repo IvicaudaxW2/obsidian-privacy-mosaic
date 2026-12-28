@@ -1,7 +1,7 @@
 {
 	"id": "privacy-mosaic",
 	"name": "Privacy mosaic",
-	"version": "1.0.1",
+	"version": "1.0.2",
 	"minAppVersion": "1.0.0",
 	"description": "Blur selected text and images in reading view and Live Preview. Hover or double-click to reveal them.",
 	"author": "IvicaudaxW2",
