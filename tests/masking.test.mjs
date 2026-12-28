@@ -50,7 +50,19 @@ test("a literal C++ cannot swallow a following protected phrase", async () => {
   assert.deepEqual([...masks.maskSpans("😀 ++a++ ++b++")], [{start: 3, end: 8}, {start: 9, end: 14}]);
   assert.deepEqual(first.next().value, {start: 7, end: 12});
   assert.equal(first.next().done, true);
-  for (const text of ["C++ and ++SECRET++", "C++\n++SECRET++", "++SECRET++ in C++"]) {
-    assert.deepEqual(Array.from(masks.maskSpans(text), m => text.slice(m.start + 2, m.end - 2)), ["SECRET"]);
+  for (const text of ["C++ and ++SECRET++", "C++\n++SECRET++", "++SECRET++ in C++",
+    "C++: ++SECRET++", "C++ and ++SECRET++ in C++", "C++：++SECRET++", "C++17 ++SECRET++",
+    "C++ / C++: ++SECRET++", "C++: ++SECRET++ (C++)", "C++，++SECRET++。"]) {
+    assert.deepEqual(Array.from(masks.maskSpans(text), m => text.slice(m.start + 2, m.end - 2)), ["SECRET"], text);
+  }
+  for (const [text, expected] of [
+    ["++C++", ["C"]], ["++ABC++", ["ABC"]],
+    ["++C++ and ++ABC++", ["C", "ABC"]],
+    ["++C++ C++: ++ABC++", ["C", "ABC"]],
+    ["++C++ and ++ABC++ in C++", ["C", "ABC"]],
+    ["编号 C++123++，姓名 ++Bob++", ["123", "Bob"]],
+    ["C++隐私++和++更多++", ["隐私", "更多"]],
+  ]) {
+    assert.deepEqual(Array.from(masks.maskSpans(text), m => text.slice(m.start + 2, m.end - 2)), expected, text);
   }
 });

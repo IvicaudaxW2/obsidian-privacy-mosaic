@@ -6,7 +6,14 @@ export function* maskSpans(text: string): IterableIterator<{ start: number; end:
 	while ((paragraph = paragraphs.exec(text)) !== null) {
 		const value = paragraph[0];
 		const tokens: number[] = [];
+		const lastPair = value.lastIndexOf("++");
 		for (let at = value.indexOf("++"); at !== -1; at = value.indexOf("++", at + 2)) {
+			// A standalone C++ (including C++17) is not an opener. A closing
+			// pair still belongs to the current mask, including ++C++ and ++ABC++.
+			if (tokens.length % 2 === 0 && value[at - 1] === "C" &&
+				!/[a-zA-Z0-9_]/.test(value[at - 2] ?? "") &&
+				/^(?:\d{2})?[\s:：,.，。;；、!?！？()（）/]/.test(value.slice(at + 2, at + 5)) &&
+				at < lastPair && value.indexOf("++", at + 2) < lastPair) continue;
 			tokens.push(at);
 		}
 		// Prefer a complete pair over an unrelated postfix operator such as C++.
