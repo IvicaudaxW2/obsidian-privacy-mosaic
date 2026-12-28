@@ -4,6 +4,10 @@
 
 Privacy mosaic is an [Obsidian](https://obsidian.md) plugin for hiding sensitive text and images behind a blur or mosaic-style mask. It uses `++content++` syntax and supports both hover reveal and double-click reveal.
 
+**[Install from Obsidian Community Plugins](https://community.obsidian.md/plugins/privacy-mosaic)**
+
+In Obsidian, go to **Settings → Community plugins → Browse**. Search for **Privacy mosaic** by **IvicaudaxW2**, then click **Install** and **Enable**. If it hasn’t appeared in your app yet, use the [latest release](https://github.com/IvicaudaxW2/obsidian-privacy-mosaic/releases/latest) for manual installation.
+
 **Questions or feedback?** Email [ivicaudax.works@gmail.com](mailto:ivicaudax.works@gmail.com?subject=Privacy%20Mosaic).
 
 **Before sharing your screen**  Blur only changes what you see. Notes and attachments retain the original content. Editing inside a mask, disabling the plugin or sharing the file can expose it. Check Reading view first and keep the pointer off masked content.

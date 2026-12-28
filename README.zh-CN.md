@@ -4,6 +4,10 @@
 
 Privacy Mosaic 是一个 [Obsidian](https://obsidian.md) 插件，用来为文本和图片添加模糊或马赛克式遮盖，适合隐藏隐私信息、敏感截图或暂时不想直接展示的内容。插件使用 `++content++` 语法，并支持悬停显示和双击显示两种交互方式。
 
+**[已上架 Obsidian 社区插件，点此安装](https://community.obsidian.md/plugins/privacy-mosaic)**
+
+在 Obsidian 打开 **设置 → 第三方插件 → 浏览**，搜索 **Privacy mosaic**，认准作者 **IvicaudaxW2**，点击 **安装** 并 **启用**。如果客户端暂时搜不到，可以先从 [最新发行版](https://github.com/IvicaudaxW2/obsidian-privacy-mosaic/releases/latest) 下载安装包，按页面说明手动安装。
+
 **遇到问题或有建议？** 欢迎发邮件到 [ivicaudax.works@gmail.com](mailto:ivicaudax.works@gmail.com?subject=Privacy%20Mosaic)。
 
 **分享屏幕前请注意**  模糊只影响显示，笔记和附件仍保留原文与原图。进入标记内编辑、关闭插件或直接分享文件都会露出内容。分享前请用阅读模式检查，避免鼠标悬停在遮盖处。
