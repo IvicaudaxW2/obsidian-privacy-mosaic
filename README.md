@@ -1,18 +1,22 @@
 # Privacy Mosaic
 
-[简体中文说明](./README.zh-CN.md)
+Wrap a name, booking code or image in `++` to blur it in Obsidian. Hover or double-click to reveal just the part you need.
 
-Privacy mosaic is an [Obsidian](https://obsidian.md) plugin for hiding sensitive text and images behind a blur or mosaic-style mask. It uses `++content++` syntax and supports both hover reveal and double-click reveal.
+[Install](#installation) · [Usage](#usage) · [简体中文](https://github.com/IvicaudaxW2/obsidian-privacy-mosaic/blob/main/README.zh-CN.md) · **[Support on Afdian](https://afdian.com/a/IvicaudaxW10)**
 
-**[Install from Obsidian Community Plugins](https://community.obsidian.md/plugins/privacy-mosaic)**
+![A film night note with the booking code, seat and ticket blurred on the left and revealed on the right](assets/mask-en.png)
 
-In Obsidian, go to **Settings → Community plugins → Browse**. Search for **Privacy mosaic** by **IvicaudaxW2**, then click **Install** and **Enable**. If it hasn’t appeared in your app yet, use the [latest release](https://github.com/IvicaudaxW2/obsidian-privacy-mosaic/releases/latest) for manual installation.
+Try `++583 209++` or `++![[ticket.png]]++` in Reading view or Live Preview.
+
+**Masks are visual only.** The original text and images stay in the files. Check Reading view before sharing your screen. A hover or double-click can reveal the content.
 
 **Questions or feedback?** Email [ivicaudax.works@gmail.com](mailto:ivicaudax.works@gmail.com?subject=Privacy%20Mosaic).
 
-**Before sharing your screen**  Blur only changes what you see. Notes and attachments retain the original content. Editing inside a mask, disabling the plugin or sharing the file can expose it. Check Reading view first and keep the pointer off masked content.
+## Installation
 
-![Demo](assets/demo.gif)
+Privacy Mosaic is available in [Obsidian Community Plugins](https://community.obsidian.md/plugins/privacy-mosaic).
+
+In Obsidian, go to **Settings → Community plugins → Browse**. Search for **Privacy mosaic** by **IvicaudaxW2**, then click **Install** and **Enable**. If it hasn’t appeared in your app yet, use the [latest release](https://github.com/IvicaudaxW2/obsidian-privacy-mosaic/releases/latest) for manual installation.
 
 ## Features
 
@@ -24,6 +28,8 @@ In Obsidian, go to **Settings → Community plugins → Browse**. Search for **P
 - Commands for wrapping a selection and revealing all masked content
 
 ## Usage
+
+![Masking text and images in Obsidian](assets/demo.gif)
 
 ### Basic syntax
 
