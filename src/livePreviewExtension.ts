@@ -13,7 +13,8 @@ const blur = Decoration.mark({ class: MOSAIC_BLUR_CLASS });
 class Boundary extends WidgetType {
 	constructor(readonly side: "open" | "close") { super(); }
 	toDOM(view: EditorView): HTMLElement {
-		return view.dom.ownerDocument.createDocumentFragment().createSpan({ cls: "mosaic-img-" + this.side });
+		const marker = createSpan({ cls: "mosaic-img-" + this.side });
+		return view.dom.ownerDocument.adoptNode(marker);
 	}
 }
 

@@ -73,7 +73,7 @@ function maskRun(text: string, parts: Part[], plugin: MosaicSpoilerPlugin) {
 			const after = target.splitText(to - offset);
 			target.deleteData(from - offset, to - from);
 			if (!value) continue;
-			const span = target.ownerDocument.createDocumentFragment().createSpan({ cls: MOSAIC_BLUR_CLASS, text: value });
+			const span = createSpan({ cls: MOSAIC_BLUR_CLASS, text: value });
 			after.before(span);
 			group.push(span);
 		}

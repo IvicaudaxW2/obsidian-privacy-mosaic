@@ -45,6 +45,11 @@ test("a literal C++ cannot swallow a following protected phrase", async () => {
   const constants = readFileSync(new URL("../src/constants.ts", import.meta.url), "utf8");
   const {code} = await transform(constants, {loader:"ts",format:"esm"});
   const masks = await import("data:text/javascript," + encodeURIComponent(code));
+  const first = masks.maskSpans("++甲++\n\n++乙++");
+  assert.deepEqual(first.next().value, {start: 0, end: 5});
+  assert.deepEqual([...masks.maskSpans("😀 ++a++ ++b++")], [{start: 3, end: 8}, {start: 9, end: 14}]);
+  assert.deepEqual(first.next().value, {start: 7, end: 12});
+  assert.equal(first.next().done, true);
   for (const text of ["C++ and ++SECRET++", "C++\n++SECRET++", "++SECRET++ in C++"]) {
     assert.deepEqual(Array.from(masks.maskSpans(text), m => text.slice(m.start + 2, m.end - 2)), ["SECRET"]);
   }

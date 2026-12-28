@@ -1,8 +1,14 @@
 /** Resolve delimiter pairs per paragraph, including old soft-line selections. */
-export function* maskSpans(text: string) {
-	for (const paragraph of text.matchAll(/[^\n]+(?:\n(?![ \t]*\n)[^\n]+)*/g)) {
+export function* maskSpans(text: string): IterableIterator<{ start: number; end: number }> {
+	// Each scan owns its cursor so two panes can iterate independently.
+	const paragraphs = /[^\n]+(?:\n(?![ \t]*\n)[^\n]+)*/g;
+	let paragraph: RegExpExecArray | null;
+	while ((paragraph = paragraphs.exec(text)) !== null) {
 		const value = paragraph[0];
-		const tokens = Array.from(value.matchAll(/\+\+/g), m => m.index);
+		const tokens: number[] = [];
+		for (let at = value.indexOf("++"); at !== -1; at = value.indexOf("++", at + 2)) {
+			tokens.push(at);
+		}
 		// Prefer a complete pair over an unrelated postfix operator such as C++.
 		if (tokens.length % 2 !== 0) {
 			const stray = tokens.findIndex((i, n) => n % 2 === 0 && i > 0 &&
